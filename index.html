@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavishyafal 2026 🔮</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Scrollbar hatane ke liye */
+        }
+        .container {
+            background-color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        input {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            width: 80%;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #ff4757;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ff6b81;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 22px;
+            color: #2ed573;
+            display: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Apna Bhavishya Jaanein 🔮</h1>
+        <p id="subtext">Jadoo dekhne ke liye apna poora naam likhein:</p>
+        
+        <input type="text" id="userName" placeholder="Tumhara Naam...">
+        <br>
+        <button id="prankButton" onclick="startPrank()">Check Future</button>
+
+        <p id="message"></p>
+    </div>
+
+    <!-- Tumhari di hui audio file loop ke sath -->
+    <audio id="weirdSound" src="Arey teri maa ka bhsda phat jayega meme template.mp3" loop></audio>
+
+    <script>
+        function startPrank() {
+            let name = document.getElementById("userName").value;
+            
+            if(name.trim() === "") {
+                alert("Pehle apna naam to likho!");
+                return;
+            }
+
+            // Sound play karna
+            let sound = document.getElementById("weirdSound");
+            sound.volume = 1.0; 
+            
+            if(sound.paused) {
+                sound.play();
+            }
+
+            // Button aur input ko hide kar dena taki user aur kuch na kar paye
+            document.getElementById("userName").style.display = "none";
+            document.getElementById("prankButton").style.display = "none";
+            document.getElementById("subtext").style.display = "none";
+
+            // Prank message dikhana
+            let msgElement = document.getElementById("message");
+            msgElement.style.display = "block";
+            msgElement.innerHTML = "Haha! " + name + ", ab ye aawaz tab tak aayegi jab tak tab band nahi karte! 👻😂";
+        }
+    </script>
+
+</body>
+</html>
